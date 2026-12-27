@@ -85,8 +85,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/pwsafe/pwsafe/
-        tag: 1.26.0fp
-        commit:  72b6524b618d56314412a86abf6cc59cea4aca75
+        tag: 1.27.0
+        commit: 6792632e7d678d323f11ccbf54094a4b2aab3ebc
       - type: shell
         commands:
         # Put the ykpers headers where the build can find them
