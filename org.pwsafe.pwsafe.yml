@@ -11,6 +11,7 @@ finish-args:
   - --socket=wayland
   - --share=ipc
   - --filesystem=xdg-documents
+  - --env=PWS_XMLDIR=/app/share/passwordsafe/xml/
   - --env=PWS_HELPDIR=/app/share/passwordsafe/help/
   # YubiKey USB access
   - --device=all
@@ -34,8 +35,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/wxWidgets/wxWidgets/
-        tag: v3.2.4
-        commit: 085a136dcb11aca5b1102193f006f8056d5f0876
+        tag: v3.2.12
+        commit: 3b7c7fc839093ad28146bd17555af2565c792c96
 
   - name: Xerces-C
     buildsystem: cmake-ninja
@@ -61,7 +62,7 @@ modules:
         commit: e4334554857b0367085cbf845bf87dd92433e020
       - type: shell
         commands:
-          - autoreconf --install
+          - autoreconf --install --force
 
   - name: ykpers
     buildsystem: autotools
@@ -74,7 +75,7 @@ modules:
         commit: db0c0d641d47ee52e43af94dcee603d76186b6d3
       - type: shell
         commands:
-          - autoreconf --install
+          - autoreconf --install --force
 
   - name: pwsafe
     builddir: true
