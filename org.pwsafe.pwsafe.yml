@@ -1,6 +1,6 @@
 app-id: org.pwsafe.pwsafe
 runtime: org.freedesktop.Platform
-runtime-version: '25.08'
+runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
 command: pwsafe
 rename-icon: pwsafe
@@ -12,6 +12,7 @@ finish-args:
   - --share=ipc
   - --filesystem=xdg-documents
   - --env=PWS_HELPDIR=/app/share/passwordsafe/help/
+  - --env=PWS_XMLDIR=/app/share/passwordsafe/xml/ 
   # YubiKey USB access
   - --device=all
 cleanup:
@@ -34,8 +35,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/wxWidgets/wxWidgets/
-        tag: v3.2.4
-        commit: 085a136dcb11aca5b1102193f006f8056d5f0876
+        tag: v3.2.12
+        commit: 3b7c7fc839093ad28146bd17555af2565c792c96
 
   - name: Xerces-C
     buildsystem: cmake-ninja
@@ -85,8 +86,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/pwsafe/pwsafe/
-        tag: 1.26.0fp
-        commit:  72b6524b618d56314412a86abf6cc59cea4aca75
+        tag: 1.27.0
+        commit: 6792632e7d678d323f11ccbf54094a4b2aab3ebc
       - type: shell
         commands:
         # Put the ykpers headers where the build can find them
